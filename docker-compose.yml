@@ -1,0 +1,20 @@
+services:
+  migrate:
+    build: .
+    command: npm run db:setup
+    env_file: .env.local
+    profiles: ["tools"]
+
+  web:
+    build: .
+    command: npm start
+    env_file: .env.local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  worker:
+    build: .
+    command: npm run worker
+    env_file: .env.local
+    restart: unless-stopped

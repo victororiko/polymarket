@@ -1,0 +1,60 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Project typecheck",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"typecheck"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "test"
+		},
+		{
+			"label": "Project typecheck",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"typecheck"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "test"
+		},
+		{
+			"label": "polymarket-typecheck-direct",
+			"type": "shell",
+			"command": "npm run typecheck",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "typecheck-and-test-capture",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"& { Set-Location 'e:\\Projects\\polymarket'; npm run typecheck *> '.typecheck-output.txt'; $LASTEXITCODE | Set-Content -NoNewline '.typecheck-exit.txt' }"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "polymarket-setup",
+			"type": "shell",
+			"command": "winget install --id Python.Python.3.12 --exact --scope user --accept-package-agreements --accept-source-agreements --silent --disable-interactivity; if (Test-Path 'e:\\Projects\\polymarket\\src\\engine\\live-broker.ts') { Remove-Item -Force 'e:\\Projects\\polymarket\\src\\engine\\live-broker.ts' }; Write-Output 'POLYMARKET_SETUP_DONE'",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
